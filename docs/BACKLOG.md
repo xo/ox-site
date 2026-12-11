@@ -17,12 +17,14 @@ An item that is finished or abandoned keeps its heading and gains a status
 in that heading, as in `## W1. Title: Done`, with a line that says what
 happened.
 
-## W1. Publish the site at ox.xoxo.sh
+## W1. Publish the site at ox.xoxo.sh: Done
 
-From D8. A maintainer does the steps of "GitHub Pages" in
-[DEPLOY.md](DEPLOY.md): the source "GitHub Actions", the DNS name, and the
-variable `PAGES_ENABLED`. Then a maintainer does the steps of "Outside this
-repository" in [DISCOVERY.md](DISCOVERY.md).
+Done on 2026-12-11. GitHub Pages serves the site from the workflow
+`.github/workflows/site.yml`, with the custom domain `ox.xoxo.sh`, and the
+variable `PAGES_ENABLED` is `true`. "Enforce HTTPS" is on, so `http` goes to
+`https`. The DNS name is a CNAME to `xo.github.io`. See
+[DEPLOY.md](DEPLOY.md). W6 holds the steps that remain outside this
+repository.
 
 ## W2. A service to sign editors in with GitHub
 
@@ -67,3 +69,11 @@ each with a program in `migrate/` and a page:
 2. `jessevdk/go-flags`.
 3. `peterbourgon/ff`, for flags from the environment and config files.
 4. `knadh/koanf` beside cobra, as a second guide for config files.
+
+## W6. Make the site easy to find, outside this repository
+
+From W1 and D10. A maintainer does the steps of "Outside this repository" in
+[DISCOVERY.md](DISCOVERY.md): Search Console and Bing, the website of `xo/ox`
+on GitHub, a link from the README and the doc comment of ox, and awesome-go.
+The repository `xo/ox-site` has its website, description and topics since
+2026-12-11.
