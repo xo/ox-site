@@ -73,7 +73,7 @@ each with a program in `migrate/` and a page:
 ## W6. Make the site easy to find, outside this repository
 
 From W1 and D10. A maintainer does the steps of "Outside this repository" in
-[DISCOVERY.md](DISCOVERY.md): Search Console and Bing, the website of `xo/ox`
-on GitHub, a link from the README and the doc comment of ox, and awesome-go.
-The repository `xo/ox-site` has its website, description and topics since
+[DISCOVERY.md](DISCOVERY.md): Search Console and Bing, a link from the
+README and the doc comment of ox, and awesome-go. The repositories `xo/ox`
+and `xo/ox-site` have their website, description and topics since
 2026-12-11.
