@@ -49,7 +49,7 @@ what to do if a twin shows in a search in place of its page.
 
 ## Outside this repository
 
-A maintainer does each of these. Step 2 is done. The others are not.
+A maintainer does each of these. Steps 2 and 3 are done. The others are not.
 
 1. Add `ox.xoxo.sh` to Google Search Console and to Bing Webmaster Tools, as
    a property of its own, and send the sitemap. Bing also feeds the search of
@@ -59,7 +59,8 @@ A maintainer does each of these. Step 2 is done. The others are not.
    `go`, `golang`, `cli`, `command-line`, `flags`, `argument-parser`,
    `configuration`, `shell-completion` and `tinygo`. Done on 2026-12-11.
 3. Link to the site from the README of `xo/ox`, and from the doc comment of
-   the package, which pkg.go.dev shows.
+   the package, which pkg.go.dev shows. Done on 2026-12-11. pkg.go.dev shows
+   the link after the next release of ox.
 4. Link to the site from the other sites of `xo`, such as `usql`, where the
    link fits the text.
 5. Ask to add ox to awesome-go, under "Command Line", with a link to the
