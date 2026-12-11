@@ -1,0 +1,66 @@
+$ notes --help
+keep short notes
+
+Usage:
+  notes [command]
+
+Available Commands:
+  add         add a note
+  completion  Generate the autocompletion script for the specified shell
+  done        mark a note done
+  help        Help about any command
+  list        list the notes
+
+Flags:
+  -f, --file string            the file of the notes (default "/home/gopher/.notes")
+  -h, --help[=true|false]      help for notes
+  -q, --quiet[=true|false]     write nothing
+  -v, --version[=true|false]   version for notes
+
+Use "notes [command] --help" for more information about a command.
+$ notes add --help
+add a note
+
+Usage:
+  notes add [flags]
+
+Aliases:
+  add, new
+
+Flags:
+  -h, --help[=true|false]   help for add
+  -p, --priority int        the priority, from 1 to 5 (default 3)
+  -t, --tag strings         a tag of the note
+
+Global Flags:
+  -f, --file string          the file of the notes (default "/home/gopher/.notes")
+  -q, --quiet[=true|false]   write nothing
+$ notes add -t home -t errand -p 1 buy milk
+add "buy milk", tags [home errand], priority 1
+$ notes add --tag=home,errand buy milk
+add "buy milk", tags [home errand], priority 3
+$ notes new call the bank
+add "call the bank", tags [], priority 3
+$ notes ls -a -n 5
+list 5 notes, all true
+$ notes -q list
+list 10 notes, all false
+$ notes list -q
+list 10 notes, all false
+$ notes lsit
+Error: unknown command "lsit" for "notes"
+
+Did you mean this?
+	list
+
+Run 'notes --help' for usage.
+(exit status 1)
+$ notes done
+Error: accepts 1 arg(s), received 0
+(exit status 1)
+$ notes --version
+notes version 0.0.0-dev
+$ notes version
+Error: unknown command "version" for "notes"
+Run 'notes --help' for usage.
+(exit status 1)

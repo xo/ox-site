@@ -1,0 +1,8 @@
+~ serve --help
+serve
+serve -c serve.yaml
+SERVE_LOG_LEVEL=debug serve -c serve.yaml
+SERVE_LOG_LEVEL=debug serve -c serve.yaml --port 80 --log-level warn
+SERVE_ROOT=/var/www serve
+~ serve --log-level loud
+~ serve -c missing.yaml

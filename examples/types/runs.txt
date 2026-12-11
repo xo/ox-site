@@ -1,0 +1,4 @@
+fetch --help
+fetch -u https://example.com/a.txt --timeout 1m30s --max-size 2GiB --limit 512KB/s -H Accept=text/plain -ddd
+fetch --timeout 5s
+fetch -u https://example.com --max-size lots

@@ -1,0 +1,6 @@
+greet --help
+greet -n ox -t 2
+greet --times=3
+greet --nmae ox
+greet -t many
+greet extra

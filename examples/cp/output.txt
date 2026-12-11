@@ -1,0 +1,23 @@
+$ cp --help
+cp copy a file
+
+Usage:
+  cp [flags] src
+
+Arguments:
+  src     the file to copy
+
+Flags:
+  -V, --verbose           write more
+      --timeout duration  the time to wait (default: 30s)
+  -t, --tags string       a tag of the copy
+  -v, --version           show version, then exit
+  -h, --help              show help, then exit
+$ cp -V --timeout 1m -t a -t b notes.txt
+verbose: true
+timeout: 1m0s
+tags: [a b]
+src: notes.txt
+$ cp
+error: command cp: missing argument: src
+(exit status 1)

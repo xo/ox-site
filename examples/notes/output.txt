@@ -1,0 +1,89 @@
+$ notes --help
+notes keep short notes
+
+Usage:
+  notes [flags] [command] [args]
+
+Available Commands:
+  add         add a note
+  completion  generate completion script for a specified shell
+  done        mark a note done
+  help        show help for any command
+  list        list the notes
+  version     show notes version information
+
+Flags:
+  -f, --file string  the file of the notes (default: /home/gopher/.notes)
+  -q, --quiet        write nothing
+  -h, --help         show help, then exit
+
+Use "notes [command] --help" for more information about a command.
+$ notes add --help
+add add a note
+
+Usage:
+  notes add [flags] [args]
+
+Aliases:
+  add, new
+
+Flags:
+  -t, --tag string    a tag of the note
+  -p, --priority int  the priority, from 1 to 5 (default: 3)
+  -h, --help          show help, then exit
+$ notes add -t home -t errand -p 1 buy milk
+add "buy milk", tags [home errand], priority 1
+$ notes new call the bank
+add "call the bank", tags [], priority 3
+$ notes ls -a -n 5
+list 5 notes, all true
+$ notes lsit
+error: unknown command "lsit" for "notes"
+
+Did you mean this?
+  list
+
+(exit status 1)
+$ notes done
+error: command done: invalid arg count: takes 1-1 args
+(exit status 1)
+$ notes completion --help
+Generate notes completion script for a specified shell.
+
+See each sub-command's help for details on using the generated completion script.
+
+Usage:
+  notes completion [flags] [command] [args]
+
+Available Commands:
+  bash        generate completion script for bash
+  fish        generate completion script for fish
+  powershell  generate completion script for powershell
+  zsh         generate completion script for zsh
+
+Flags:
+  -h, --help      show help, then exit
+
+Use "notes completion [command] --help" for more information about a command.
+$ notes completion bash | head -8
+# bash completion for notes
+
+__notes_debug()
+{
+    if [[ -n ${BASH_COMP_DEBUG_FILE-} ]]; then
+        echo "$*" >> "${BASH_COMP_DEBUG_FILE}"
+    fi
+}
+$ notes __complete l
+list	list the notes
+:36
+$ notes __complete add --p
+--priority	the priority, from 1 to 5
+:36
+$ notes completion fish | head -6
+# fish completion for notes
+
+function __notes_debug
+    set -l file "$BASH_COMP_DEBUG_FILE"
+    if test -n "$file"
+        echo "$argv" >> $file

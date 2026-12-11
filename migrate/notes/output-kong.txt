@@ -1,0 +1,63 @@
+$ notes --help
+Usage: notes <command> [flags]
+
+keep short notes
+
+Flags:
+  -h, --help       Show context-sensitive help.
+  -f, --file="/home/gopher/.notes"
+                   the file of the notes
+  -q, --quiet      write nothing
+  -v, --version    show version, then exit
+
+Commands:
+  add (new) <text> ... [flags]
+    add a note
+
+  list (ls) [flags]
+    list the notes
+
+  done <id> [flags]
+    mark a note done
+
+Run "notes <command> --help" for more information on a command.
+$ notes add --help
+Usage: notes add (new) <text> ... [flags]
+
+add a note
+
+Arguments:
+  <text> ...    the text of the note
+
+Flags:
+  -h, --help           Show context-sensitive help.
+  -f, --file="/home/gopher/.notes"
+                       the file of the notes
+  -q, --quiet          write nothing
+  -v, --version        show version, then exit
+
+  -t, --tag=TAG,...    a tag of the note
+  -p, --priority=3     the priority, from 1 to 5
+$ notes add -t home -t errand -p 1 buy milk
+add "buy milk", tags [home errand], priority 1
+$ notes add --tag=home,errand buy milk
+add "buy milk", tags [home errand], priority 3
+$ notes new call the bank
+add "call the bank", tags [], priority 3
+$ notes ls -a -n 5
+list 5 notes, all true
+$ notes -q list
+list 10 notes, all false
+$ notes list -q
+list 10 notes, all false
+$ notes lsit
+notes: error: unexpected argument lsit, did you mean "list"?
+(exit status 80)
+$ notes done
+notes: error: expected "<id>"
+(exit status 80)
+$ notes --version
+0.0.0-dev
+$ notes version
+notes: error: unexpected argument version
+(exit status 80)

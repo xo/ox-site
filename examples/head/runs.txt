@@ -1,0 +1,7 @@
+head -5 a.txt
+head -qn3 a.txt b.txt
+head a.txt --li=2
+head -x a.txt
+head --lines
+head --quiet=yes
+head --qu a.txt

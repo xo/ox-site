@@ -1,0 +1,17 @@
+$ paint --help
+paint paint a thing
+
+Usage:
+  paint [flags]
+
+Flags:
+  -t, --thing string  the thing to paint (default: fence)
+  -c, --coats int     the number of coats (default: 2)
+  -l, --log level     the log level (default: info)
+  -v, --version       show version, then exit
+  -h, --help          show help, then exit
+$ paint -t door -c 3 --log debug
+painting the door with 3 coats (log DEBUG)
+$ paint --log loud
+error: --log: invalid value: invalid conversion: slog: level string "loud": unknown name
+(exit status 1)

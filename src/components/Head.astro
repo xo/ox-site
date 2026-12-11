@@ -1,0 +1,62 @@
+---
+// Starlight's head, with what helps a search engine and an agent find the
+// page (docs/DISCOVERY.md): the link to the Markdown twin of the page, the
+// image of a link preview, and structured data of schema.org. The home page
+// describes ox as a SoftwareSourceCode, and each other page is a TechArticle
+// about it. It also loads the copy button of the code blocks of Go.
+import Default from "@astrojs/starlight/components/Head.astro";
+import { oxVersion } from "../lib/twins";
+
+const route = Astro.locals.starlightRoute;
+const path = Astro.url.pathname.replace(/\/$/, "");
+const twin = (path === "" ? "/index" : path) + ".md";
+const site = Astro.site ?? new URL("https://ox.xoxo.sh");
+const pageURL = new URL(Astro.url.pathname, site).href;
+const image = new URL("/og.png", site).href;
+
+const ox = {
+  "@type": "SoftwareSourceCode",
+  "@id": new URL("/#ox", site).href,
+  name: "ox",
+  alternateName: "github.com/xo/ox",
+  description:
+    "A Go package that parses the command line of Go and TinyGo programs: commands, sub commands and typed flags, with help, shell completion, man pages, and values from config files and the environment.",
+  url: site.href,
+  codeRepository: "https://github.com/xo/ox",
+  programmingLanguage: "Go",
+  runtimePlatform: ["Go", "TinyGo"],
+  version: oxVersion(),
+  license: "https://opensource.org/license/mit",
+};
+const data =
+  path === ""
+    ? { "@context": "https://schema.org", ...ox }
+    : {
+        "@context": "https://schema.org",
+        "@type": "TechArticle",
+        headline: route.entry.data.title,
+        description: route.entry.data.description,
+        url: pageURL,
+        about: { "@id": ox["@id"] },
+        isPartOf: { "@type": "WebSite", name: "ox", url: site.href },
+      };
+// a "<" in a value cannot end the script element
+const json = JSON.stringify(data).replaceAll("<", "\\u003c");
+---
+
+<Default>
+  <slot />
+</Default>
+<link rel="alternate" type="text/markdown" href={twin} title="This page as Markdown" />
+<meta property="og:image" content={image} />
+<meta property="og:image:width" content="1200" />
+<meta property="og:image:height" content="630" />
+<meta
+  property="og:image:alt"
+  content="ox, a Go library for command-line flags, commands and config"
+/>
+<meta name="twitter:image" content={image} />
+<script is:inline type="application/ld+json" set:html={json} />
+<script>
+  import "../scripts/code.ts";
+</script>

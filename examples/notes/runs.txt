@@ -1,0 +1,12 @@
+notes --help
+notes add --help
+notes add -t home -t errand -p 1 buy milk
+notes new call the bank
+notes ls -a -n 5
+notes lsit
+notes done
+notes completion --help
+notes completion bash | head -8
+notes __complete l
+notes __complete add --p
+notes completion fish | head -6

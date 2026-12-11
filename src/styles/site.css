@@ -1,0 +1,132 @@
+/* The colors of the site. The accent is the amber of the logo of ox. The
+   column of the content is wider than Starlight's 45rem, so that a line of
+   help, which ox wraps at 80 columns, fits in a code block. */
+:root {
+  --sl-content-width: 52rem;
+  --sl-color-accent-low: #3a2a06;
+  --sl-color-accent: #e5c07b;
+  --sl-color-accent-high: #f7e5bd;
+}
+
+:root[data-theme="light"] {
+  --sl-color-accent-low: #f7e9c8;
+  --sl-color-accent: #8a5a00;
+  --sl-color-accent-high: #4a3000;
+}
+
+/* The code blocks of Go, with the colors of the style onedark of transit
+   (D11). src/lib/highlight.mjs writes them, and each colored part has its
+   color in its style attribute. The block has the background and the default
+   color of onedark, and the frame of the code blocks of Expressive Code. */
+.ox-code {
+  --ox-code-fg: #abb2bf;
+  --ox-code-bg: #282c34;
+  position: relative;
+  margin: 1rem 0;
+  border: 1px solid var(--sl-color-gray-5);
+  border-radius: 0.375rem;
+  overflow: hidden;
+  background: var(--ox-code-bg);
+}
+
+.ox-code__title {
+  padding: 0.35rem 1rem;
+  border-bottom: 1px solid #3e4451;
+  background: #21252b;
+  color: var(--ox-code-fg);
+  font-family: var(--__sl-font-mono);
+  font-size: var(--sl-text-xs);
+}
+
+.ox-code__pre {
+  margin: 0;
+  padding: 0.9rem 1rem;
+  overflow-x: auto;
+  border: 0;
+  background: var(--ox-code-bg);
+  color: var(--ox-code-fg);
+  font-size: var(--sl-text-code, 0.875rem);
+  line-height: 1.6;
+  tab-size: 4;
+}
+
+.ox-code__copy {
+  position: absolute;
+  top: 0.35rem;
+  right: 0.5rem;
+  padding: 0.1rem 0.6rem;
+  border: 1px solid #3e4451;
+  border-radius: 0.25rem;
+  background: #21252b;
+  color: var(--ox-code-fg);
+  font: inherit;
+  font-size: var(--sl-text-xs);
+  cursor: pointer;
+  opacity: 0.8;
+}
+
+.ox-code:not(.ox-code--titled) .ox-code__copy {
+  top: 0.5rem;
+}
+
+.ox-code__copy:hover,
+.ox-code__copy:focus-visible {
+  opacity: 1;
+}
+
+/* The logo of the home page, in the hero. */
+.ox-logo img {
+  width: min(12rem, 40vw);
+  height: auto;
+}
+
+/* The bar "On this page", which shows until the sidebar at the right has
+   room, at 72rem. It is lower than the 3rem of Starlight. */
+@media (max-width: 71.99rem) {
+  :root {
+    --sl-mobile-toc-height: 2.375rem;
+  }
+
+  mobile-starlight-toc summary {
+    padding-block: 0.25rem;
+  }
+
+  mobile-starlight-toc .toggle {
+    padding-block: 0.3rem;
+  }
+}
+
+/* The logo of the site title, in the bar at the top. Starlight makes it as
+   high as the bar allows, which is large next to the name, so it is smaller
+   here. */
+.site-title {
+  gap: 0.6rem;
+}
+
+.site-title img {
+  height: 1.625rem;
+}
+
+/* A page with no table of contents, which is only the home page, keeps the
+   columns of the other pages, so that its content and the search box do not
+   move between pages. On a page with a table of contents, Starlight narrows
+   the main pane by the width of the sidebar at the right, and puts the
+   content at the right of that pane. These rules do the same with no
+   sidebar, and leave its place empty. --__toc-width is a variable of the
+   header of Starlight, which it sets to 0 on a page with no table of
+   contents. */
+@media (min-width: 50rem) {
+  :root:not([data-has-toc]) {
+    --__toc-width: initial;
+  }
+}
+
+@media (min-width: 72rem) {
+  :root[data-has-sidebar]:not([data-has-toc]) .main-pane {
+    --sl-content-margin-inline: auto 0;
+    width: min(
+      calc(100% - var(--sl-sidebar-width)),
+      calc(var(--sl-content-width) + (100% - var(--sl-content-width) - var(--sl-sidebar-width)) / 2)
+    );
+  }
+}

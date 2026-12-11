@@ -1,0 +1,17 @@
+$ head -5 a.txt
+lines: 5 quiet: false files: [a.txt]
+$ head -qn3 a.txt b.txt
+lines: 3 quiet: true files: [a.txt b.txt]
+$ head a.txt --li=2
+lines: 2 quiet: false files: [a.txt]
+$ head -x a.txt
+head: invalid option -- 'x'
+(exit status 1)
+$ head --lines
+head: option '--lines' requires an argument
+(exit status 1)
+$ head --quiet=yes
+head: option '--quiet' doesn't allow an argument
+(exit status 1)
+$ head --qu a.txt
+lines: 10 quiet: true files: [a.txt]

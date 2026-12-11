@@ -1,0 +1,3 @@
+archive --help
+archive __docs man
+archive __docs markdown

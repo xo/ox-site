@@ -1,0 +1,28 @@
+$ fetch --help
+fetch fetch a URL
+
+Usage:
+  fetch [flags]
+
+Flags:
+  -u, --url url               the URL to fetch (required)
+      --timeout duration      the time to wait (default: 30s)
+      --max-size size         the largest body to read (default: 10MiB)
+      --limit rate            the most bytes to read in a second (default: 1MB/s)
+  -H, --header string=string  a header to send, as NAME=VALUE
+  -d, --debug                 write more, once for each -d
+  -v, --version               show version, then exit
+  -h, --help                  show help, then exit
+$ fetch -u https://example.com/a.txt --timeout 1m30s --max-size 2GiB --limit 512KB/s -H Accept=text/plain -ddd
+url: https://example.com/a.txt
+timeout: 1m30s
+max-size: 2 GiB
+limit: 500 KiB/s
+header: map[Accept:text/plain]
+debug: 3
+$ fetch --timeout 5s
+error: command fetch: required flag: --url
+(exit status 1)
+$ fetch -u https://example.com --max-size lots
+error: --max-size: invalid value: invalid size "lots"
+(exit status 1)

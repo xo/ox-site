@@ -1,0 +1,3 @@
+root: /srv/www
+server:
+  port: 9000

@@ -1,0 +1,5 @@
+~ greet --help
+greet -n ox -t 2
+greet --name=ox
+~ greet -nox
+~ greet -t many

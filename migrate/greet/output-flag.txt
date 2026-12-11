@@ -1,0 +1,39 @@
+$ greet --help
+Usage of greet:
+  -n string
+    	the name to greet (shorthand) (default "world")
+  -name string
+    	the name to greet (default "world")
+  -t int
+    	the number of greetings (shorthand) (default 1)
+  -times int
+    	the number of greetings (default 1)
+$ greet -n ox -t 2
+hello ox
+hello ox
+$ greet --name=ox
+hello ox
+$ greet -nox
+flag provided but not defined: -nox
+Usage of greet:
+  -n string
+    	the name to greet (shorthand) (default "world")
+  -name string
+    	the name to greet (default "world")
+  -t int
+    	the number of greetings (shorthand) (default 1)
+  -times int
+    	the number of greetings (default 1)
+(exit status 2)
+$ greet -t many
+invalid value "many" for flag -t: parse error
+Usage of greet:
+  -n string
+    	the name to greet (shorthand) (default "world")
+  -name string
+    	the name to greet (default "world")
+  -t int
+    	the number of greetings (shorthand) (default 1)
+  -times int
+    	the number of greetings (default 1)
+(exit status 2)

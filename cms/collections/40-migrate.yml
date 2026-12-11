@@ -1,0 +1,9 @@
+# The pages of the group "Move to ox" of the sidebar.
+name: migrate
+label: Move to ox
+folder: src/content/docs/migrate
+extension: md
+format: frontmatter
+create: true
+slug: "{{slug}}"
+sortable_fields: [title]

@@ -1,0 +1,59 @@
+$ notes --help
+NAME:
+   notes - keep short notes
+
+USAGE:
+   notes [global options] [command [command options]]
+
+VERSION:
+   0.0.0-dev
+
+COMMANDS:
+   add, new  add a note
+   list, ls  list the notes
+   done      mark a note done
+   help, h   Shows a list of commands or help for one command
+
+GLOBAL OPTIONS:
+   --file string, -f string  the file of the notes (default: "/home/gopher/.notes")
+   --quiet, -q               write nothing
+   --help, -h                show help
+   --version, -v             print the version
+$ notes add --help
+NAME:
+   notes add - add a note
+
+USAGE:
+   notes add [options]
+
+OPTIONS:
+   --tag string, -t string [ --tag string, -t string ]  a tag of the note
+   --priority int, -p int                               the priority, from 1 to 5 (default: 3)
+   --help, -h                                           show help
+
+GLOBAL OPTIONS:
+   --file string, -f string  the file of the notes (default: "/home/gopher/.notes")
+   --quiet, -q               write nothing
+$ notes add -t home -t errand -p 1 buy milk
+add "buy milk", tags [home errand], priority 1
+$ notes add --tag=home,errand buy milk
+add "buy milk", tags [home errand], priority 3
+$ notes new call the bank
+add "call the bank", tags [], priority 3
+$ notes ls -a -n 5
+list 5 notes, all true
+$ notes -q list
+list 10 notes, all false
+$ notes list -q
+list 10 notes, all false
+$ notes lsit
+No help topic for 'lsit'
+(exit status 3)
+$ notes done
+error: done takes 1 arg
+(exit status 1)
+$ notes --version
+notes version 0.0.0-dev
+$ notes version
+No help topic for 'version'
+(exit status 3)

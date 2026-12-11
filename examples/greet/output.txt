@@ -1,0 +1,27 @@
+$ greet --help
+greet say hello
+
+Usage:
+  greet [flags]
+
+Flags:
+  -n, --name string  the name to greet (default: world)
+  -t, --times int    the number of greetings (default: 1)
+  -v, --version      show version, then exit
+  -h, --help         show help, then exit
+$ greet -n ox -t 2
+hello ox
+hello ox
+$ greet --times=3
+hello world
+hello world
+hello world
+$ greet --nmae ox
+error: --nmae: unknown flag
+(exit status 1)
+$ greet -t many
+error: -t: invalid value: strconv.ParseInt: parsing "many": invalid syntax
+(exit status 1)
+$ greet extra
+error: command greet: invalid arg count: takes no args
+(exit status 1)

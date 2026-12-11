@@ -1,0 +1,39 @@
+$ serve --help
+serve a folder over HTTP
+
+Usage:
+  serve [flags]
+
+Flags:
+  -c, --config string          the config file
+  -h, --help[=true|false]      help for serve
+      --log-level string       the log level (default "info")
+  -p, --port int               the port to listen on (default 8080)
+      --root string            the folder to serve (default "/home/gopher/www")
+  -v, --version[=true|false]   version for serve
+$ serve
+root: /home/gopher/www
+port: 8080
+log-level: info
+$ serve -c serve.yaml
+root: /srv/www
+port: 9000
+log-level: info
+$ SERVE_LOG_LEVEL=debug serve -c serve.yaml
+root: /srv/www
+port: 9000
+log-level: debug
+$ SERVE_LOG_LEVEL=debug serve -c serve.yaml --port 80 --log-level warn
+root: /srv/www
+port: 80
+log-level: warn
+$ SERVE_ROOT=/var/www serve
+root: /var/www
+port: 8080
+log-level: info
+$ serve --log-level loud
+Error: --log-level: invalid value: "loud"
+(exit status 1)
+$ serve -c missing.yaml
+Error: open missing.yaml: no such file or directory
+(exit status 1)

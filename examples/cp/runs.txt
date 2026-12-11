@@ -1,0 +1,3 @@
+cp --help
+cp -V --timeout 1m -t a -t b notes.txt
+cp

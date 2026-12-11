@@ -1,0 +1,12 @@
+~ notes --help
+~ notes add --help
+notes add -t home -t errand -p 1 buy milk
+notes add --tag=home,errand buy milk
+notes new call the bank
+notes ls -a -n 5
+notes -q list
+notes list -q
+~ notes lsit
+~ notes done
+~ notes --version
+~ notes version

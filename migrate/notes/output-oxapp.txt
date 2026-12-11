@@ -1,0 +1,63 @@
+$ notes --help
+notes keep short notes
+
+Usage:
+  notes [flags] [command] [args]
+
+Available Commands:
+  add         add a note
+  completion  generate completion script for a specified shell
+  done        mark a note done
+  help        show help for any command
+  list        list the notes
+  version     show notes version information
+
+Flags:
+  -f, --file string  the file of the notes (default: /home/gopher/.notes)
+  -q, --quiet        write nothing
+  -h, --help         show help, then exit
+
+Use "notes [command] --help" for more information about a command.
+$ notes add --help
+add add a note
+
+Usage:
+  notes add [flags] text...
+
+Arguments:
+  text    the text of the note
+
+Aliases:
+  add, new
+
+Flags:
+  -t, --tag string    a tag of the note
+  -p, --priority int  the priority, from 1 to 5 (default: 3)
+  -h, --help          show help, then exit
+$ notes add -t home -t errand -p 1 buy milk
+add "buy milk", tags [home errand], priority 1
+$ notes add --tag=home,errand buy milk
+add "buy milk", tags [home errand], priority 3
+$ notes new call the bank
+add "call the bank", tags [], priority 3
+$ notes ls -a -n 5
+list 5 notes, all true
+$ notes -q list
+list 10 notes, all false
+$ notes list -q
+list 10 notes, all false
+$ notes lsit
+error: unknown command "lsit" for "notes"
+
+Did you mean this?
+  list
+
+(exit status 1)
+$ notes done
+error: command done: missing argument: id
+(exit status 1)
+$ notes --version
+error: --version: unknown flag
+(exit status 1)
+$ notes version
+notes (devel)

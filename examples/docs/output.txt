@@ -1,0 +1,51 @@
+$ archive --help
+archive pack files into an archive
+
+Usage:
+  archive [flags] [args]
+
+Flags:
+  -o, --output string  the archive to write (default: out.tar)
+  -l, --level int      the compression level, from 0 to 9 (default: 6)
+  -v, --version        show version, then exit
+  -h, --help           show help, then exit
+$ archive __docs man
+.TH "ARCHIVE" "1" "2026-12-01" "archive"
+.SH "NAME"
+archive \- pack files into an archive
+.SH "SYNOPSIS"
+.PP
+\fBarchive\fR [flags] [args]
+.SH "DESCRIPTION"
+.PP
+pack files into an archive
+.SH "OPTIONS"
+.TP
+\fB\-o\fR, \fB\-\-output\fR string
+the archive to write (default: out.tar)
+.TP
+\fB\-l\fR, \fB\-\-level\fR int
+the compression level, from 0 to 9 (default: 6)
+.TP
+\fB\-v\fR, \fB\-\-version\fR
+show version, then exit
+.TP
+\fB\-h\fR, \fB\-\-help\fR
+show help, then exit
+$ archive __docs markdown
+# archive
+
+pack files into an archive
+
+## Synopsis
+
+```
+archive [flags] [args]
+```
+
+## Options
+
+- `-o, --output string`: the archive to write (default: out.tar)
+- `-l, --level int`: the compression level, from 0 to 9 (default: 6)
+- `-v, --version`: show version, then exit
+- `-h, --help`: show help, then exit
