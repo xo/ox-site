@@ -77,34 +77,35 @@
   opacity: 1;
 }
 
-/* The logo of the home page, the head of ox, in the hero. On a phone, it is
-   small, so that the tagline and the buttons show without a scroll. */
-.hero > .hero-html {
-  width: auto;
+/* The logo of the home page, the head of ox, in the hero. The logo is only
+   an icon, with no name, so it is at the right of the title, as on
+   chromedp-site (D13). On a phone, the logo is small, so that the title and
+   the buttons show without a scroll. */
+.ox-logo {
+  margin: 0;
 }
 
 .ox-logo img {
-  width: min(7rem, 30vw);
+  display: block;
+  width: 100%;
   height: auto;
 }
 
-/* On a wider screen, the logo stays above the text, in one column, and lines
-   up with the text at the left. */
+.hero > .hero-html {
+  width: min(40%, 7rem);
+}
+
+/* On a wider screen, the logo is in the column at the right, and its top is
+   at the top of the title. */
 @media (min-width: 50rem) {
   .hero {
-    grid-template-columns: 100%;
-    gap: 1.5rem;
+    align-items: start;
     padding-block: 2rem 1.5rem;
   }
 
   .hero > .hero-html {
-    order: 0;
-    width: auto;
-    margin-inline: 0 auto;
-  }
-
-  .ox-logo img {
-    width: 9rem;
+    width: min(100%, 12rem);
+    margin-inline: auto 0;
   }
 }
 

@@ -7,7 +7,8 @@ next:
   link: /start/install/
   label: Install
 hero:
-  tagline: ox parses the command line of a Go program. It gives you commands, typed flags, config files and the environment, and it writes the help, the completion and the man page. Its root module has no dependencies, and it builds with TinyGo.
+  title: ox
+  tagline: Command-line flags, commands and config for Go. ox parses the command line of a Go program, and writes its help, its shell completion and its man page. Its root module has no dependencies, and it builds with TinyGo.
   image:
     html: '<figure class="ox-logo" role="img" aria-label="The logo of ox, the head of an ox"><img src="/favicon.svg" alt="" width="181" height="192"></figure>'
   actions:

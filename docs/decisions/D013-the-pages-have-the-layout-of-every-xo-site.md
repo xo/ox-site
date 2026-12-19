@@ -19,15 +19,20 @@ usql.app and hail.xoxo.sh have it, and usql-site took it from chromedp-site
 4. If the project has a full logo, the full logo takes the place of the
    title at the top left. ox has only the head of an ox, so the site keeps
    the head and the title.
-5. On the home page, the logo is above the title and the tagline, at the
-   same left edge. On a phone, the logo is small, so that the tagline and the
-   buttons show without a scroll.
+5. On the home page, a full logo, which holds the name, is above the
+   tagline, at the same left edge. A logo that is only an icon is at the
+   right of the title, and its top is at the top of the title, as on
+   chromedp-site. The logo of ox is only an icon, so the site has the layout
+   of chromedp-site. The title of the home page is "ox", and the tagline
+   starts with what ox is. On a phone, the logo is small, so that the title
+   and the buttons show without a scroll.
 6. No page scrolls sideways on a phone.
 7. A page has no link "Edit page". An editor changes a page with the editor
    at `/admin/`.
 
-`src/styles/site.css` holds the rules for 2, 3 and 5. They are the rules of
-usql-site, with the colors of ox.
+`src/styles/site.css` holds the rules for 2, 3 and 5. The rules for 2 and 3
+are the rules of usql-site, and the rules for 5 are the rules of
+chromedp-site, with the colors of ox.
 
 ## What changed
 
