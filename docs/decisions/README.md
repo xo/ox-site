@@ -29,3 +29,4 @@ wrong.
 | [D10](D010-the-site-is-built-to-be-found.md)                              | The site is built to be found                               | Proposed |
 | [D11](D011-the-go-code-has-the-colors-of-transit.md)                      | The Go code has the colors of transit                       | Decided  |
 | [D12](D012-the-migration-guides-count-lines-of-code.md)                   | The migration guides count lines of code                    | Proposed |
+| [D13](D013-the-pages-have-the-layout-of-every-xo-site.md)                 | The pages have the layout of every xo site                  | Decided  |
