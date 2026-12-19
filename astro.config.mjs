@@ -24,7 +24,6 @@ export default defineConfig({
       logo: { src: "./src/assets/logo.svg" },
       favicon: "/favicon.svg",
       social: [{ icon: "github", label: "GitHub", href: "https://github.com/xo/ox" }],
-      editLink: { baseUrl: "https://github.com/xo/ox-site/edit/main/" },
       customCss: ["./src/styles/site.css"],
       // The Go code has the colors of the style onedark of transit (D11).
       // The other code blocks take the same theme of Shiki, so that every

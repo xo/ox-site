@@ -23,6 +23,8 @@ usql.app and hail.xoxo.sh have it, and usql-site took it from chromedp-site
    same left edge. On a phone, the logo is small, so that the tagline and the
    buttons show without a scroll.
 6. No page scrolls sideways on a phone.
+7. A page has no link "Edit page". An editor changes a page with the editor
+   at `/admin/`.
 
 `src/styles/site.css` holds the rules for 2, 3 and 5. They are the rules of
 usql-site, with the colors of ox.
