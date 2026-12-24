@@ -48,7 +48,7 @@ writes it:
 ## What ox does
 
 - Commands and sub commands, with aliases, help for each one, and "did you
-  mean" for a command name with a typo.
+  mean" for the name of a command or a long flag with a typo.
 - Flags of more than 40 types: strings, numbers, durations, sizes such as
   `10MiB`, rates such as `1MB/s`, URLs, IP addresses, times, slices, maps and
   counts. A flag of a type that reads its own text, such as `slog.Level`,

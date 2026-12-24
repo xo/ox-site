@@ -9,7 +9,7 @@ Flags:
       --timeout duration      the time to wait (default: 30s)
       --max-size size         the largest body to read (default: 10MiB)
       --limit rate            the most bytes to read in a second (default: 1MB/s)
-  -H, --header string=string  a header to send, as NAME=VALUE
+  -H, --header string=string  a header to send, as NAME=VALUE (repeatable)
   -d, --debug                 write more, once for each -d
   -v, --version               show version, then exit
   -h, --help                  show help, then exit

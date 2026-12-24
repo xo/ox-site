@@ -25,7 +25,8 @@ Each sub command has its own help, with its aliases:
 ::run{name="notes" line="2"}
 
 Help names the type of each flag. A size, a rate, a duration and a map each
-have their own type, and a required flag says so:
+have their own type. A required flag says so, and so does a flag that is
+repeatable, such as a slice or a map:
 
 ::run{name="types" line="1"}
 
@@ -43,6 +44,10 @@ ox checks the command line before the program runs. A wrong command name
 gets "did you mean":
 
 ::run{name="notes" line="6"}
+
+So does a wrong name of a long flag:
+
+::run{name="greet" line="4"}
 
 A wrong value names the flag and the value:
 

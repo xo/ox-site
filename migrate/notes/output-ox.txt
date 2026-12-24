@@ -28,7 +28,7 @@ Aliases:
   add, new
 
 Flags:
-  -t, --tag string    a tag of the note
+  -t, --tag string    a tag of the note (repeatable)
   -p, --priority int  the priority, from 1 to 5 (default: 3)
   -h, --help          show help, then exit
 $ notes add -t home -t errand -p 1 buy milk
@@ -51,7 +51,7 @@ Did you mean this?
 
 (exit status 1)
 $ notes done
-error: command done: invalid arg count: takes 1-1 args
+error: command done: invalid arg count: takes 1 arg
 (exit status 1)
 $ notes --version
 error: --version: unknown flag

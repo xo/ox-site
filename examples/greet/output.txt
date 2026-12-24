@@ -18,9 +18,13 @@ hello world
 hello world
 $ greet --nmae ox
 error: --nmae: unknown flag
+
+Did you mean this?
+  --name
+
 (exit status 1)
 $ greet -t many
-error: -t: invalid value: strconv.ParseInt: parsing "many": invalid syntax
+error: -t: invalid value: "many" is not a valid int
 (exit status 1)
 $ greet extra
 error: command greet: invalid arg count: takes no args

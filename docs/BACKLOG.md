@@ -33,25 +33,19 @@ with GitHub" needs an OAuth service, such as Sveltia CMS Authenticator on
 Cloudflare Workers. Its address goes in `CMS_AUTH_URL`. Files:
 `docs/DEPLOY.md`.
 
-## W3. Faults of ox that the transcripts show
+## W3. Faults of ox that the transcripts show: Done
 
-From the transcripts of the site on 2026-12-11, with ox v0.9.1. Each one is
-a change to `xo/ox`, not to this site. A maintainer of ox decides each one.
-When a release of ox has the fix, update `go.mod` and `migrate/go.mod`, write
-the transcripts again, and read the change on each page.
+From the transcripts of the site on 2026-12-11, with ox v0.9.1. Done on
+2026-12-25 with ox v0.10.3, which fixes all five (D61 of `xo/ox`):
 
-1. An unknown flag gets no "did you mean". An unknown command gets one. See
-   `--nmae ox` in `examples/greet/output.txt`.
-2. `ox.ValidArgs(1, 1)` writes "takes 1-1 args". It can write "takes 1 arg".
-   See `done` in `examples/notes/output.txt`.
-3. The error of a flag of type int holds the text of `strconv`, such as
-   `strconv.ParseInt: parsing "many": invalid syntax`. See `-t many` in
-   `examples/greet/output.txt`.
-4. The column of the flags in the help of `completion bash` and the other
-   shells is wider than its flags need.
-5. A slice flag shows `string` in the help, and nothing says that it
-   repeats, such as `-t, --tag string`. See `add --help` in
-   `examples/notes/output.txt`.
+1. An unknown long flag gets "did you mean", as an unknown command does.
+2. `ox.ValidArgs(1, 1)` writes "takes 1 arg", and not "takes 1-1 args".
+3. The error of a flag of type int names the value and the type, and does
+   not hold the text of `strconv`.
+4. The column of the flags is as wide as the flags need. The fault was in
+   the help of a command with only short flag names, such as `completion`,
+   and not in the help of `completion bash`.
+5. The help of a slice flag or a map flag says `(repeatable)`.
 
 ## W4. A browser test of the pages
 

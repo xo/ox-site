@@ -10,7 +10,7 @@ Arguments:
 Flags:
   -V, --verbose           write more
       --timeout duration  the time to wait (default: 30s)
-  -t, --tags string       a tag of the copy
+  -t, --tags string       a tag of the copy (repeatable)
   -v, --version           show version, then exit
   -h, --help              show help, then exit
 $ cp -V --timeout 1m -t a -t b notes.txt

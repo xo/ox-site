@@ -7,7 +7,7 @@ require (
 	github.com/spf13/cobra v1.10.2
 	github.com/spf13/viper v1.21.0
 	github.com/urfave/cli/v3 v3.14.0
-	github.com/xo/ox v0.9.1
+	github.com/xo/ox v0.10.3
 	github.com/xo/ox/yaml v0.2.0
 )
 

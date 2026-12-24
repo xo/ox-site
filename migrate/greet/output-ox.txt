@@ -17,5 +17,5 @@ hello ox
 $ greet -nox
 hello ox
 $ greet -t many
-error: -t: invalid value: strconv.ParseInt: parsing "many": invalid syntax
+error: -t: invalid value: "many" is not a valid int
 (exit status 1)

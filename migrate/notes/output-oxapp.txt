@@ -31,7 +31,7 @@ Aliases:
   add, new
 
 Flags:
-  -t, --tag string    a tag of the note
+  -t, --tag string    a tag of the note (repeatable)
   -p, --priority int  the priority, from 1 to 5 (default: 3)
   -h, --help          show help, then exit
 $ notes add -t home -t errand -p 1 buy milk
